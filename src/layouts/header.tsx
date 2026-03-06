@@ -10,9 +10,9 @@ const Header = () => {
             <nav className="mt-2">
                 <ul className="flex space-x-4">
                     <li> <NavLink to="/" className={({ isActive }) => isActive ? "underline" : "hover:underline"}>Home</NavLink></li>
-                    <li><NavLink to="/dashboard" className={({ isActive }) => isActive ? "underline" : "hover:underline"}>Dashboard</NavLink></li>
                     {isAuthenticated ? (
                         <>
+                        <li><NavLink to="/dashboard" className={({ isActive }) => isActive ? "underline" : "hover:underline"}>Dashboard</NavLink></li>
                         <li><NavLink to="/profile" className={({ isActive }) => isActive ? "underline" : "hover:underline"}>Profile</NavLink></li>
                         <li><button  onClick={logout} >Logout</button></li>
                         </>

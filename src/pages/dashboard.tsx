@@ -1,6 +1,9 @@
+import Header from "../layouts/header";
+
 const Dashboard = () => {
     return (
         <div>
+            <Header />
             <h1>Dashboard</h1>
             <p>Welcome to the dashboard! Here you can find an overview of your activities and statistics.</p>
         </div>

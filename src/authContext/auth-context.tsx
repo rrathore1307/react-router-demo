@@ -3,7 +3,8 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 type User = {
   name: string;
   email: string;
-} | null;
+  role: string;
+};
 
 type AuthContextType = {
   user: User;
@@ -31,7 +32,11 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
   const logout = () => {
     localStorage.removeItem("user");
-    setUser(null);
+    setUser({
+        name: "",
+        email: "",
+        role: ""
+    });
   };
   const isAuthenticated =() => {
     const storedUser = localStorage.getItem("user");
