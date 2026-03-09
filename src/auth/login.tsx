@@ -2,8 +2,10 @@
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../authContext/auth-context";
 import { useForm } from "react-hook-form";
-import z from "zod";
+import z, { set } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod/src/index.js";
+import { userLoginHook } from "../queries/user-auth-query";
+import { showNotification } from "../components/notifications";
 
 type LoginFormData = {
     email: string;
@@ -16,8 +18,33 @@ const schema = z.object({
 });
 
 const Login =() => {
+
+    
     const { login } = useAuth();
-    const { register, handleSubmit, formState } = useForm<LoginFormData>({
+
+    const onSuccess = (data: any) => {
+    
+
+        console.log("Login successful:", data);
+        if(data.data.length > 0){
+        showNotification("Login Successful", "You have logged in successfully!", "green");
+            login({ name: data.data[0].name, email: data.data[0].email, role: data.data[0].role });
+            setTimeout(() => {
+                navigate("/profile");
+            }, 1000);
+        }else{
+            showNotification("Login Failed", "Invalid email or password. Please try again.", "red");
+        }
+        // Handle successful login, e.g., navigate to profile page
+    };
+    const navigate = useNavigate();
+
+    const onError = (error: any) => {
+        console.error("Login failed:", error);
+        // Handle login error, e.g., show error message to user
+    }
+
+    const { register, handleSubmit, formState, getValues } = useForm<LoginFormData>({
         defaultValues: {
             email: "",
             password: "",
@@ -25,14 +52,16 @@ const Login =() => {
         resolver: zodResolver(schema)
     });
 
+    const { isFetching, data, error, refetch } = userLoginHook(getValues().email, getValues().password, onSuccess, onError);
+
+
     const { errors } = formState;
 
-    const navigate = useNavigate();
     const handleLogin = (data: LoginFormData) => {
         // Simulate login logic
         console.log("Logging in with:", data);
+        refetch();
         // alert("Logged in successfully!");
-        login({ name: "Rajesh rathore", email: data.email, role: "user" });
         // setTimeout(() => {
         //     navigate("/profile");
         //     // alert("Logged in successfully!");

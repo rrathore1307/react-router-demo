@@ -10,9 +10,10 @@ import { AuthProvider } from './authContext/auth-context'
 // import ProtectedRoute from './components/protected-route'
 import PublicRoute from './components/public-route'
 import RoleRoute from './components/role-route'
+import Unauthorized from './pages/unauthorized'
+import Register from './auth/register'
 
 function App() {
-
   return (
     
     <>
@@ -21,7 +22,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/youtube" element={
-          <RoleRoute allowedRoles={["user"]}>
+          <RoleRoute allowedRoles={["user","admin"]}>
             <YoutubeForm />
           </RoleRoute>
         } />
@@ -31,17 +32,23 @@ function App() {
                 <Login/>
               </PublicRoute>
             } />
+            <Route path="signup" element={
+              <PublicRoute>
+                <Register/>
+              </PublicRoute>
+            } />
         </Route>
         <Route path="/dashboard" element={
-          <RoleRoute allowedRoles={["admin"]}>
+          <RoleRoute allowedRoles={["admin","admin"]}>
             <Dashboard />
           </RoleRoute>
         } />
         <Route path="/profile" element={
-          <RoleRoute allowedRoles={["user"]}>
+          <RoleRoute allowedRoles={["user","admin"]}>
           <Profile />
           </RoleRoute>
           } />
+        <Route path="/unauthorized" element={<Unauthorized />} />  
         <Route path="*" element={<h1>404 Not Found</h1>} />
       </Routes>
       </BrowserRouter>

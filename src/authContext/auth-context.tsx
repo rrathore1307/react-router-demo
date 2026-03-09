@@ -1,4 +1,6 @@
+import { MantineProvider } from "@mantine/core";
 import { createContext, useContext, useState, type ReactNode } from "react";
+import { QueryClient, QueryClientProvider } from "react-query";
 
 type User = {
   name: string;
@@ -43,9 +45,11 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     return !!storedUser;
   }
   return (
-    <AuthContext.Provider value={{ user, login, logout, isAuthenticated: isAuthenticated() }}>
-      {children}
-    </AuthContext.Provider>
+    <QueryClientProvider client={new QueryClient()}>
+      <AuthContext.Provider value={{ user, login, logout, isAuthenticated: isAuthenticated() }}>
+        {children}
+      </AuthContext.Provider>
+    </QueryClientProvider>
   );
 };
 
